@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="logo.svg" alt="Slate Logo">
+  <img src="logo.svg" alt="slate Logo">
 </p>
 
-# 🌗 Slate
+# 🌗 slate
 
 ![Go Version](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white)
 ![Pre-commit](https://img.shields.io/badge/Pre--commit-hooks-FAB040?logo=precommit&logoColor=white)
@@ -195,7 +195,7 @@ slate config example   # Show example configuration
 
 ## Demo
 
-![Slate Demo](demo.gif)
+![slate Demo](demo.gif)
 
 ---
 
