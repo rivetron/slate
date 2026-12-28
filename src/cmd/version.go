@@ -8,7 +8,7 @@ import (
 var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Print version information",
-	Long:  "Display version and build information for Slate",
+	Long:  "Display version and build information for slate",
 	Run: func(cmd *cobra.Command, args []string) {
 		utils.PrintBanner()
 	},

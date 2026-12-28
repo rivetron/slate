@@ -1,6 +1,6 @@
 #!/bin/bash
 echo "========================================="
-echo "  Slate Demo Presentation"
+echo "  slate Demo Presentation"
 echo "========================================="
 echo ""
 echo "Created: demo-presentation.md"

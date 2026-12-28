@@ -1,10 +1,10 @@
 ---
-title: Slate Demo
-author: Slate Team
+title: slate Demo
+author: slate Team
 date: 2025-12-25
 ---
 
-# 🎪 Welcome to Slate
+# 🎪 Welcome to slate
 
 A terminal-based presentation tool
 
@@ -12,9 +12,9 @@ Press **→** to continue
 
 ---
 
-## What is Slate?
+## What is slate?
 
-Slate transforms markdown files into beautiful terminal presentations.
+slate transforms markdown files into beautiful terminal presentations.
 
 **Key Features:**
 - 📝 Markdown rendering
@@ -24,7 +24,7 @@ Slate transforms markdown files into beautiful terminal presentations.
 
 ---
 
-## Why Use Slate?
+## Why Use slate?
 
 ### For Developers
 - Stay in your terminal workflow
@@ -40,7 +40,7 @@ Slate transforms markdown files into beautiful terminal presentations.
 
 ## Code Examples
 
-Slate supports syntax highlighting:
+slate supports syntax highlighting:
 
 ```go
 package main
@@ -48,7 +48,7 @@ package main
 import "fmt"
 
 func main() {
-    fmt.Println("Hello from Slate!")
+    fmt.Println("Hello from slate!")
 
     // Present anywhere, anytime
     presentation := NewPresentation()
@@ -138,7 +138,7 @@ slate config show  # View config
 
 ## Built With Love
 
-Slate uses amazing open-source libraries:
+slate uses amazing open-source libraries:
 
 - **Bubble Tea** - TUI framework
 - **Glamour** - Markdown rendering
