@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # Fetch all history for proper versioning
 
@@ -23,7 +23,7 @@ jobs:
         run: git fetch --force --tags
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -60,63 +60,71 @@ jobs:
       - name: Generate Release Notes
         id: release-notes
         run: |
-          echo "# Slate ${{ github.ref_name }} 🎨" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "Terminal-based presentation tool that renders markdown files as beautiful slide presentations." >> release-notes.md
-          echo "" >> release-notes.md
-          echo "## ✨ What's New" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "<!-- Add your release notes here -->" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "---" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "## 📦 Downloads" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "| Platform | Architecture | Download |" >> release-notes.md
-          echo "|----------|--------------|----------|" >> release-notes.md
-          echo "| Linux | amd64 | \`slate-linux-amd64.zip\` |" >> release-notes.md
-          echo "| Linux | arm64 | \`slate-linux-arm64.zip\` |" >> release-notes.md
-          echo "| macOS | amd64 (Intel) | \`slate-darwin-amd64.zip\` |" >> release-notes.md
-          echo "| macOS | arm64 (Apple Silicon) | \`slate-darwin-arm64.zip\` |" >> release-notes.md
-          echo "| Windows | amd64 | \`slate-windows-amd64.zip\` |" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "## 🛠 Installation" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "### Quick Install" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "\`\`\`bash" >> release-notes.md
-          echo "# Download and extract (replace OS and ARCH with your system)" >> release-notes.md
-          echo "wget https://github.com/rivetron/slate/releases/download/${{ github.ref_name }}/slate-OS-ARCH.zip" >> release-notes.md
-          echo "unzip slate-OS-ARCH.zip" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "# Make executable and move to PATH" >> release-notes.md
-          echo "chmod +x slate-OS-ARCH" >> release-notes.md
-          echo "sudo mv slate-OS-ARCH /usr/local/bin/slate" >> release-notes.md
-          echo "\`\`\`" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "### Verify Installation" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "\`\`\`bash" >> release-notes.md
-          echo "slate --version" >> release-notes.md
-          echo "\`\`\`" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "## 🚀 Quick Start" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "\`\`\`bash" >> release-notes.md
-          echo "# Create a sample presentation" >> release-notes.md
-          echo "slate init my-slides.md" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "# Present your slides" >> release-notes.md
-          echo "slate present my-slides.md" >> release-notes.md
-          echo "\`\`\`" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "## 📝 Checksums" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "See \`checksums.txt\` for SHA256 checksums of all binaries." >> release-notes.md
-          echo "" >> release-notes.md
-          echo "---" >> release-notes.md
-          echo "" >> release-notes.md
-          echo "For more information, visit the [Slate documentation](https://github.com/rivetron/slate)." >> release-notes.md
+          # List every commit since the previous version tag
+          PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match "v*" "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          {
+            echo "# Slate $GITHUB_REF_NAME 🎨"
+            echo
+            echo "Terminal-based presentation tool that renders markdown files as beautiful slide presentations."
+            echo
+            echo "## 🔧 Changes"
+            echo
+            git log --no-merges --pretty="- %s" "${PREVIOUS_TAG:+$PREVIOUS_TAG..}$GITHUB_REF_NAME" | awk '!seen[$0]++'
+            echo
+            echo "---"
+            echo
+            echo "## 📦 Downloads"
+            echo
+            echo "| Platform | Architecture | Download |"
+            echo "|----------|--------------|----------|"
+            echo "| Linux | amd64 | \`slate-linux-amd64.zip\` |"
+            echo "| Linux | arm64 | \`slate-linux-arm64.zip\` |"
+            echo "| macOS | amd64 (Intel) | \`slate-darwin-amd64.zip\` |"
+            echo "| macOS | arm64 (Apple Silicon) | \`slate-darwin-arm64.zip\` |"
+            echo "| Windows | amd64 | \`slate-windows-amd64.zip\` |"
+            echo
+            echo "## 🛠 Installation"
+            echo
+            echo "### Quick Install"
+            echo
+            echo "\`\`\`bash"
+            echo "# Download and extract (replace OS and ARCH with your system)"
+            echo "wget https://github.com/rivetron/slate/releases/download/$GITHUB_REF_NAME/slate-OS-ARCH.zip"
+            echo "unzip slate-OS-ARCH.zip"
+            echo
+            echo "# Make executable and move to PATH"
+            echo "chmod +x slate-OS-ARCH"
+            echo "sudo mv slate-OS-ARCH /usr/local/bin/slate"
+            echo "\`\`\`"
+            echo
+            echo "### Verify Installation"
+            echo
+            echo "\`\`\`bash"
+            echo "slate version"
+            echo "\`\`\`"
+            echo
+            echo "## 🚀 Quick Start"
+            echo
+            echo "\`\`\`bash"
+            echo "# Create a sample presentation"
+            echo "slate init my-slides.md"
+            echo
+            echo "# Present your slides"
+            echo "slate present my-slides.md"
+            echo "\`\`\`"
+            echo
+            echo "## 📝 Checksums"
+            echo
+            echo "See \`checksums.txt\` for SHA256 checksums of all binaries."
+            echo
+            echo "---"
+            echo
+            echo "For more information, visit the [Slate documentation](https://github.com/rivetron/slate)."
+            if [ -n "$PREVIOUS_TAG" ]; then
+              echo
+              echo "**Full Changelog**: https://github.com/$GITHUB_REPOSITORY/compare/$PREVIOUS_TAG...$GITHUB_REF_NAME"
+            fi
+          } > release-notes.md
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
